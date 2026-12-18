@@ -1,0 +1,18 @@
+# docker compose up --build  ->  http://localhost:8300   (agents run inside the container, not on your machine)
+services:
+  harness:
+    build: .
+    ports: ["127.0.0.1:8300:8300"]
+    environment:
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      ALLOW_HOSTS: "${ALLOW_HOSTS:-127.0.0.1,localhost}"
+    volumes: ["harness_data:/srv/workspace"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: 2g
+    pids_limit: 512
+    shm_size: 512m          # Chromium needs it
+    restart: unless-stopped
+volumes:
+  harness_data: {}

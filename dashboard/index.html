@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foreman Harness — mission control</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-grid"></div>
+<header class="top">
+  <div class="brand"><div class="logo"><i></i><i></i><i></i></div><div><h1>FOREMAN <b>HARNESS</b></h1><span>manager · agents · skills · live</span></div></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="top-right"><span class="chip" id="llm">…</span><span class="chip off" id="conn" data-testid="conn">connecting</span></div>
+</header>
+
+<section class="goalbar glass">
+  <div class="mgr"><div class="avatar mgr-av">M</div><div><b>Manager</b><span id="mgr-state">idle — give me a goal</span></div></div>
+  <form id="goal-form"><input id="goal" data-testid="goal" value="Audit the Brightside Plumbing website and write a client-ready report"><button class="primary" data-testid="assign">Assign goal ▸</button></form>
+  <div class="chaos"><button id="btn-freeze" class="warn" data-testid="freeze">❄ Freeze an agent</button><button id="btn-kill" class="danger" data-testid="kill">☠ kill -9 an agent</button></div>
+</section>
+<section class="plan glass" id="plan" data-testid="plan"></section>
+
+<main class="grid">
+  <aside class="col-agents"><h2>Agents <small id="agents-n"></small></h2><div id="agents" data-testid="agents"></div></aside>
+
+  <section class="col-screens">
+    <h2>Live browser <small id="url-now"></small></h2>
+    <div class="browser glass" id="browser">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><div class="urlbox" id="urlbox">about:blank</div><span class="agent-tag" id="browser-agent"></span></div>
+      <div class="view"><img id="shot" alt="" hidden><div class="ph" id="shot-ph">Waiting for the Inspector agent to open a browser…</div><div class="scan"></div></div>
+    </div>
+    <h2>Agent consoles</h2>
+    <div class="consoles" id="consoles"></div>
+  </section>
+
+  <aside class="col-right">
+    <h2>Job board</h2><div class="board" id="board" data-testid="board"></div>
+    <h2>Timeline <small>every thought &amp; tool call</small></h2><ul class="timeline" id="timeline" data-testid="timeline"></ul>
+  </aside>
+</main>
+
+<section class="bottom">
+  <div class="glass report"><div class="rh"><h2>Result</h2><select id="goal-pick"></select></div><article id="report" data-testid="report" class="md muted">No finished goal yet.</article></div>
+  <div class="glass skills"><h2>Skill library <small>agents download what they need</small></h2><div id="skills" data-testid="skills"></div></div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
